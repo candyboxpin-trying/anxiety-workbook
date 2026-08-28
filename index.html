@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>焦慮自助練習本</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#3F6B61">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="焦慮練習本">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --mist:#EEF2F1;
+    --paper:#FBFCFB;
+    --card:#FFFFFF;
+    --ink:#28353A;
+    --ink-soft:#5C6D72;
+    --ink-faint:#93A2A5;
+    --line:#DCE5E2;
+    --teal:#57897E;
+    --teal-deep:#3F6B61;
+    --teal-wash:#E4EDE9;
+    --clay:#C67B62;
+    --clay-wash:#F3E3DC;
+    --amber:#D9A66A;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(40,53,58,.04), 0 6px 22px rgba(40,53,58,.06);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--mist);
+    color:var(--ink);
+    font-family:"Noto Sans TC",-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+    font-weight:400;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    letter-spacing:.01em;
+    padding-bottom:96px;
+  }
+  .wrap{max-width:600px;margin:0 auto;padding:0 18px}
+
+  /* Header */
+  header{padding:34px 0 20px;text-align:center}
+  header .eyebrow{
+    font-size:12px;letter-spacing:.32em;color:var(--teal);
+    font-weight:500;text-transform:uppercase;margin-bottom:10px;
+  }
+  header h1{
+    font-family:"Noto Serif TC",serif;font-weight:600;
+    font-size:30px;line-height:1.25;margin:0;letter-spacing:.02em;
+  }
+  header p{color:var(--ink-soft);font-size:14px;margin:10px auto 0;max-width:44ch}
+
+  /* Nav */
+  nav{
+    position:sticky;top:0;z-index:20;background:rgba(238,242,241,.9);
+    backdrop-filter:saturate(1.4) blur(10px);
+    -webkit-backdrop-filter:saturate(1.4) blur(10px);
+    padding:10px 0;margin-bottom:6px;
+  }
+  .tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 2px}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    flex:0 0 auto;border:1px solid var(--line);background:var(--paper);
+    color:var(--ink-soft);padding:9px 15px;border-radius:999px;
+    font-size:13.5px;font-weight:500;cursor:pointer;white-space:nowrap;
+    transition:all .18s ease;font-family:inherit;
+  }
+  .tab:hover{border-color:var(--teal)}
+  .tab[aria-selected="true"]{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:var(--shadow)}
+  .tab:focus-visible{outline:2px solid var(--teal-deep);outline-offset:2px}
+
+  section.view{display:none;animation:rise .3s ease}
+  section.view.active{display:block}
+  @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px;margin-bottom:14px;box-shadow:var(--shadow);
+  }
+  .card h2{
+    font-family:"Noto Serif TC",serif;font-size:18px;font-weight:600;
+    margin:0 0 4px;letter-spacing:.02em;
+  }
+  .card .hint{color:var(--ink-soft);font-size:13px;margin:0 0 16px;line-height:1.6}
+
+  label{display:block;font-size:13.5px;font-weight:500;margin:14px 0 6px;color:var(--ink)}
+  label .q{color:var(--ink-faint);font-weight:400;font-size:12.5px;display:block;margin-top:2px}
+  input[type=text], textarea, input[type=date]{
+    width:100%;border:1px solid var(--line);border-radius:11px;
+    padding:11px 13px;font-family:inherit;font-size:15px;color:var(--ink);
+    background:var(--paper);resize:vertical;transition:border .15s;
+  }
+  textarea{min-height:72px;line-height:1.65}
+  input:focus, textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-wash)}
+
+  /* Slider */
+  .slider-row{display:flex;align-items:center;gap:14px;margin-top:6px}
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;flex:1;height:8px;border-radius:999px;
+    background:linear-gradient(90deg,var(--teal) 0%,var(--amber) 55%,var(--clay) 100%);
+    outline:none;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:26px;height:26px;border-radius:50%;
+    background:#fff;border:3px solid var(--teal-deep);cursor:pointer;
+    box-shadow:0 2px 6px rgba(40,53,58,.2);
+  }
+  input[type=range]::-moz-range-thumb{
+    width:26px;height:26px;border-radius:50%;background:#fff;
+    border:3px solid var(--teal-deep);cursor:pointer;
+  }
+  .slider-val{
+    font-family:"Noto Serif TC",serif;font-size:22px;font-weight:600;
+    min-width:2.4ch;text-align:center;color:var(--teal-deep);
+  }
+  .scale-note{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-faint);margin-top:4px}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    background:var(--teal);color:#fff;border:none;border-radius:12px;
+    padding:13px 20px;font-size:15px;font-weight:500;font-family:inherit;
+    cursor:pointer;transition:background .15s, transform .05s;width:100%;margin-top:20px;
+  }
+  .btn:hover{background:var(--teal-deep)}
+  .btn:active{transform:translateY(1px)}
+  .btn:focus-visible{outline:2px solid var(--teal-deep);outline-offset:2px}
+  .btn.ghost{background:transparent;color:var(--teal);border:1px solid var(--line);width:auto;margin:0;padding:8px 14px;font-size:13px}
+  .btn.ghost:hover{background:var(--teal-wash)}
+
+  .seg{display:flex;gap:8px;margin-top:6px}
+  .seg button{
+    flex:1;border:1px solid var(--line);background:var(--paper);color:var(--ink-soft);
+    padding:12px;border-radius:11px;font-family:inherit;font-size:14px;font-weight:500;cursor:pointer;transition:all .15s;
+  }
+  .seg button[aria-pressed="true"]{background:var(--teal-wash);border-color:var(--teal);color:var(--teal-deep);font-weight:600}
+  .conditional{display:none;margin-top:4px}
+  .conditional.show{display:block}
+
+  /* Entries */
+  .entry{
+    background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--teal);
+    border-radius:12px;padding:14px 15px;margin-bottom:10px;
+  }
+  .entry .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+  .entry .date{font-size:12px;color:var(--ink-faint);letter-spacing:.04em}
+  .entry .lvl{font-family:"Noto Serif TC",serif;font-weight:600;font-size:14px}
+  .entry p{margin:4px 0;font-size:14px;line-height:1.6}
+  .entry p .k{color:var(--ink-faint);font-size:12px;display:block;margin-top:8px}
+  .entry .move{color:var(--teal-deep);font-size:13px;font-weight:500}
+  .del{background:none;border:none;color:var(--ink-faint);font-size:12px;cursor:pointer;padding:2px 6px;font-family:inherit}
+  .del:hover{color:var(--clay)}
+
+  .empty{text-align:center;color:var(--ink-faint);font-size:14px;padding:30px 10px;line-height:1.7}
+  .empty span{display:block;font-size:26px;margin-bottom:8px}
+
+  /* Chart */
+  .chart-wrap{margin-top:8px}
+  svg.trend{width:100%;height:150px;display:block;overflow:visible}
+  .chart-legend{display:flex;justify-content:space-between;font-size:11px;color:var(--ink-faint);margin-top:6px}
+
+  .pill{display:inline-block;background:var(--teal-wash);color:var(--teal-deep);font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;margin-bottom:10px}
+  .pill.clay{background:var(--clay-wash);color:var(--clay)}
+
+  .stat-row{display:flex;gap:10px;margin-top:4px}
+  .stat{flex:1;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+  .stat .n{font-family:"Noto Serif TC",serif;font-size:26px;font-weight:600;color:var(--teal-deep);line-height:1}
+  .stat .l{font-size:11.5px;color:var(--ink-soft);margin-top:6px}
+
+  .coping-card{
+    background:linear-gradient(135deg,var(--teal-wash),var(--paper));
+    border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px;
+    font-size:15.5px;line-height:1.7;position:relative;
+  }
+  .coping-card .del{position:absolute;top:8px;right:8px}
+
+  footer{text-align:center;color:var(--ink-faint);font-size:11.5px;line-height:1.7;padding:26px 24px 10px}
+  .toast{
+    position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(30px);
+    background:var(--ink);color:#fff;padding:11px 20px;border-radius:999px;font-size:13.5px;
+    opacity:0;pointer-events:none;transition:all .28s ease;z-index:50;box-shadow:var(--shadow);
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">練習與紀錄</div>
+    <h1>焦慮自助練習本</h1>
+    <p>用認知行為療法的方式,把過度的擔憂,慢慢轉化成能被理解、被回應的想法。</p>
+  </header>
+
+  <nav>
+    <div class="wrap">
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" aria-selected="true" data-view="home">概覽</button>
+        <button class="tab" role="tab" aria-selected="false" data-view="checkin">焦慮紀錄</button>
+        <button class="tab" role="tab" aria-selected="false" data-view="thought">思考記錄</button>
+        <button class="tab" role="tab" aria-selected="false" data-view="worry">擔憂處理</button>
+        <button class="tab" role="tab" aria-selected="false" data-view="coping">因應卡</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+
+    <!-- HOME -->
+    <section class="view active" id="view-home">
+      <div class="card">
+        <h2>這幾天的你</h2>
+        <p class="hint">焦慮不是一條直線。看見它的起伏,本身就是一種掌握。</p>
+        <div class="stat-row">
+          <div class="stat"><div class="n" id="stat-count">0</div><div class="l">焦慮紀錄</div></div>
+          <div class="stat"><div class="n" id="stat-avg">—</div><div class="l">近期平均</div></div>
+          <div class="stat"><div class="n" id="stat-thoughts">0</div><div class="l">思考記錄</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>焦慮趨勢</h2>
+        <p class="hint">最近的焦慮程度變化(0 平靜 → 10 極度焦慮)。</p>
+        <div class="chart-wrap" id="chart-wrap"></div>
+      </div>
+      <div class="card" id="home-recent"></div>
+    </section>
+
+    <!-- CHECK-IN -->
+    <section class="view" id="view-checkin">
+      <div class="card">
+        <span class="pill">第一步:覺察</span>
+        <h2>紀錄此刻的焦慮</h2>
+        <p class="hint">在焦慮出現的當下寫下來,是把它從「淹沒你的感覺」變成「可以觀察的資料」的第一步。</p>
+
+        <label>此刻的焦慮程度</label>
+        <div class="slider-row">
+          <input type="range" id="ci-level" min="0" max="10" value="5">
+          <div class="slider-val" id="ci-level-val">5</div>
+        </div>
+        <div class="scale-note"><span>0 · 平靜</span><span>5 · 明顯</span><span>10 · 難以承受</span></div>
+
+        <label>發生了什麼事?<span class="q">是什麼情境或念頭觸發了焦慮?</span></label>
+        <textarea id="ci-situation" placeholder="例如:明天要報告,一想到就開始緊張……"></textarea>
+
+        <label>身體有什麼反應?<span class="q">心悸、胸悶、手抖、腸胃不適……(選填)</span></label>
+        <input type="text" id="ci-symptoms" placeholder="例如:心跳很快、肩膀很緊">
+
+        <button class="btn" id="ci-save">存下這筆紀錄</button>
+      </div>
+      <div class="card" id="checkin-list"></div>
+    </section>
+
+    <!-- THOUGHT RECORD -->
+    <section class="view" id="view-thought">
+      <div class="card">
+        <span class="pill">核心練習:認知重建</span>
+        <h2>思考記錄表</h2>
+        <p class="hint">同一件事,用不同角度解讀,會產生不同的感受。這張表幫你把「自動冒出的想法」拿出來檢視,再找到一個更貼近現實的說法。</p>
+
+        <label>情境<span class="q">什麼時候、發生了什麼?</span></label>
+        <textarea id="tr-situation" placeholder="例如:傳訊息給朋友,過了兩小時還沒回"></textarea>
+
+        <label>自動化想法<span class="q">當下腦中閃過的念頭是什麼?</span></label>
+        <textarea id="tr-thought" placeholder="例如:他一定是在生我的氣,我是不是說錯話了"></textarea>
+
+        <label>我有多相信這個想法?</label>
+        <div class="slider-row">
+          <input type="range" id="tr-before" min="0" max="100" value="70" step="5">
+          <div class="slider-val" id="tr-before-val">70</div>
+        </div>
+        <div class="scale-note"><span>0%</span><span>完全相信 100%</span></div>
+
+        <label>支持這個想法的證據<span class="q">有哪些客觀事實真的支持它?</span></label>
+        <textarea id="tr-for" placeholder="例如:他平常回得很快"></textarea>
+
+        <label>不支持的證據,或其他可能<span class="q">如果朋友遇到同樣的事,你會怎麼跟他說?</span></label>
+        <textarea id="tr-against" placeholder="例如:他可能在忙、在開車;過去也有晚回但沒事的時候"></textarea>
+
+        <label>更平衡的想法<span class="q">綜合以上,一個更貼近現實的說法是?</span></label>
+        <textarea id="tr-balanced" placeholder="例如:沒回訊息的原因很多,不一定跟我有關,我可以先做別的事"></textarea>
+
+        <label>現在我有多相信原本那個想法?</label>
+        <div class="slider-row">
+          <input type="range" id="tr-after" min="0" max="100" value="40" step="5">
+          <div class="slider-val" id="tr-after-val">40</div>
+        </div>
+        <div class="scale-note"><span>0%</span><span>完全相信 100%</span></div>
+
+        <button class="btn" id="tr-save">完成這張記錄表</button>
+      </div>
+      <div class="card" id="thought-list"></div>
+    </section>
+
+    <!-- WORRY -->
+    <section class="view" id="view-worry">
+      <div class="card">
+        <span class="pill">分流:能解決的 vs 假設性的</span>
+        <h2>擔憂處理</h2>
+        <p class="hint">不是所有擔憂都需要同樣的對待。先問自己:這是我現在能採取行動的問題,還是一個「萬一……」的假設?兩者的處理方式完全不同。</p>
+
+        <label>你在擔憂什麼?</label>
+        <textarea id="wo-worry" placeholder="例如:擔心這個月的專案沒辦法如期完成"></textarea>
+
+        <label>這是哪一種擔憂?</label>
+        <div class="seg" id="wo-type">
+          <button type="button" data-type="solvable" aria-pressed="false">現在能行動的問題</button>
+          <button type="button" data-type="hypothetical" aria-pressed="false">假設性的擔憂</button>
+        </div>
+
+        <div class="conditional" id="wo-solvable">
+          <label>那麼,我現在可以做的一個小步驟是?<span class="q">具體、當天或本週能開始的行動</span></label>
+          <textarea id="wo-action" placeholder="例如:今天把任務拆成三塊,先跟主管確認優先順序"></textarea>
+        </div>
+
+        <div class="conditional" id="wo-hypothetical">
+          <label>練習放下:我想提醒自己的話<span class="q">這件事還沒發生;反覆想它並不會讓我更安全</span></label>
+          <textarea id="wo-letgo" placeholder="例如:我沒辦法控制還沒發生的事,我可以把它記下來,留到再說"></textarea>
+        </div>
+
+        <button class="btn" id="wo-save">記下來</button>
+      </div>
+      <div class="card" id="worry-list"></div>
+    </section>
+
+    <!-- COPING -->
+    <section class="view" id="view-coping">
+      <div class="card">
+        <span class="pill">隨身提醒</span>
+        <h2>因應卡</h2>
+        <p class="hint">寫下焦慮時對自己有幫助的一句話、一個提醒,或一個可行的因應方式。焦慮上來、腦袋一片空白時,回來看看它們。</p>
+        <label>新增一張因應卡</label>
+        <textarea id="cp-text" placeholder="例如:這種感覺很不舒服,但它會過去,我以前也撐過來了"></textarea>
+        <button class="btn" id="cp-save">加入</button>
+      </div>
+      <div id="coping-list"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    你填寫的內容只會存在這個裝置上。<br>
+    這是一個自助練習工具,不能取代專業診斷或治療。若你的焦慮持續影響生活,或出現想傷害自己的念頭,請尋求心理師、醫師或信任的人的協助。
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  // ---------- storage layer (localStorage on the user's device, with in-memory fallback) ----------
+  var mem = {};
+  function hasStore(){
+    try{ var k="__aw_test__"; window.localStorage.setItem(k,"1"); window.localStorage.removeItem(k); return true; }
+    catch(e){ return false; }
+  }
+  var STORE_OK = hasStore();
+  // kept async so all existing call sites (await load / await save) work unchanged
+  async function load(key, fallback){
+    try{
+      if(STORE_OK){
+        var raw = window.localStorage.getItem(key);
+        if(raw !== null){ return JSON.parse(raw); }
+      }
+    }catch(e){ /* corrupt or unavailable -> fall through */ }
+    return (key in mem) ? mem[key] : fallback;
+  }
+  async function save(key, val){
+    mem[key] = val;
+    try{ if(STORE_OK){ window.localStorage.setItem(key, JSON.stringify(val)); } }
+    catch(e){ console.warn("save failed", e); }
+  }
+
+  var KEYS = { checkin:"aw:checkins", thought:"aw:thoughts", worry:"aw:worries", coping:"aw:coping" };
+  var state = { checkin:[], thought:[], worry:[], coping:[] };
+
+  // ---------- helpers ----------
+  var $ = function(s, r){ return (r||document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+  function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+  function esc(s){ return (s||"").replace(/[&<>"]/g, function(c){ return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]; }); }
+  function fmtDate(ts){
+    var d = new Date(ts), now = new Date();
+    var days = ["日","一","二","三","四","五","六"];
+    var same = d.toDateString() === now.toDateString();
+    var hh = ("0"+d.getHours()).slice(-2), mm = ("0"+d.getMinutes()).slice(-2);
+    if(same) return "今天 " + hh + ":" + mm;
+    return (d.getMonth()+1) + "月" + d.getDate() + "日(週" + days[d.getDay()] + ") " + hh + ":" + mm;
+  }
+  var toastT;
+  function toast(msg){
+    var t = $("#toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastT); toastT = setTimeout(function(){ t.classList.remove("show"); }, 1900);
+  }
+
+  // ---------- tabs ----------
+  $$(".tab").forEach(function(tab){
+    tab.addEventListener("click", function(){
+      $$(".tab").forEach(function(t){ t.setAttribute("aria-selected","false"); });
+      tab.setAttribute("aria-selected","true");
+      $$(".view").forEach(function(v){ v.classList.remove("active"); });
+      $("#view-" + tab.dataset.view).classList.add("active");
+      window.scrollTo({top:0, behavior:"smooth"});
+    });
+  });
+
+  // ---------- sliders ----------
+  function bindSlider(id, valId){
+    var s = $("#"+id), v = $("#"+valId);
+    s.addEventListener("input", function(){ v.textContent = s.value; });
+  }
+  bindSlider("ci-level","ci-level-val");
+  bindSlider("tr-before","tr-before-val");
+  bindSlider("tr-after","tr-after-val");
+
+  // ---------- CHECK-IN ----------
+  $("#ci-save").addEventListener("click", async function(){
+    var sit = $("#ci-situation").value.trim();
+    if(!sit){ toast("寫一點觸發的情境再存吧"); $("#ci-situation").focus(); return; }
+    state.checkin.unshift({
+      id:uid(), ts:Date.now(),
+      level:parseInt($("#ci-level").value,10),
+      situation:sit, symptoms:$("#ci-symptoms").value.trim()
+    });
+    await save(KEYS.checkin, state.checkin);
+    $("#ci-situation").value=""; $("#ci-symptoms").value="";
+    $("#ci-level").value=5; $("#ci-level-val").textContent="5";
+    renderCheckin(); renderHome(); toast("已記下 ✓");
+  });
+
+  function renderCheckin(){
+    var el = $("#checkin-list");
+    if(!state.checkin.length){ el.innerHTML = emptyBox("🌿","還沒有紀錄。下次焦慮出現時,回到這裡寫下來。"); return; }
+    el.innerHTML = "<h2 style='font-family:\"Noto Serif TC\";font-size:16px;margin:0 0 12px'>過去的紀錄</h2>" +
+      state.checkin.map(function(e){
+        return '<div class="entry"><div class="top"><span class="lvl">焦慮 '+e.level+'/10</span>'
+          + '<span class="date">'+fmtDate(e.ts)+'</span></div>'
+          + '<p>'+esc(e.situation)+'</p>'
+          + (e.symptoms ? '<p class="k">身體反應</p><p>'+esc(e.symptoms)+'</p>' : '')
+          + '<div style="text-align:right"><button class="del" data-k="checkin" data-id="'+e.id+'">刪除</button></div></div>';
+      }).join("");
+  }
+
+  // ---------- THOUGHT RECORD ----------
+  $("#tr-save").addEventListener("click", async function(){
+    var thought = $("#tr-thought").value.trim();
+    if(!thought){ toast("先寫下那個自動冒出的想法"); $("#tr-thought").focus(); return; }
+    state.thought.unshift({
+      id:uid(), ts:Date.now(),
+      situation:$("#tr-situation").value.trim(),
+      thought:thought,
+      before:parseInt($("#tr-before").value,10),
+      evFor:$("#tr-for").value.trim(),
+      evAgainst:$("#tr-against").value.trim(),
+      balanced:$("#tr-balanced").value.trim(),
+      after:parseInt($("#tr-after").value,10)
+    });
+    await save(KEYS.thought, state.thought);
+    ["tr-situation","tr-thought","tr-for","tr-against","tr-balanced"].forEach(function(i){ $("#"+i).value=""; });
+    $("#tr-before").value=70; $("#tr-before-val").textContent="70";
+    $("#tr-after").value=40; $("#tr-after-val").textContent="40";
+    renderThought(); renderHome(); toast("完成一張思考記錄 ✓");
+  });
+
+  function renderThought(){
+    var el = $("#thought-list");
+    if(!state.thought.length){ el.innerHTML = emptyBox("💭","還沒有思考記錄。下次被一個念頭困住時,試著拆解它。"); return; }
+    el.innerHTML = "<h2 style='font-family:\"Noto Serif TC\";font-size:16px;margin:0 0 12px'>過去的記錄表</h2>" +
+      state.thought.map(function(e){
+        var drop = e.before - e.after;
+        var moved = drop > 0 ? '<span class="move">相信度 '+e.before+'% → '+e.after+'%,下降了 '+drop+' 分</span>'
+                  : '<span class="date">相信度 '+e.before+'% → '+e.after+'%</span>';
+        return '<div class="entry"><div class="top"><span class="lvl">'+esc(e.thought)+'</span>'
+          + '<span class="date">'+fmtDate(e.ts)+'</span></div>'
+          + (e.situation ? '<p class="k">情境</p><p>'+esc(e.situation)+'</p>' : '')
+          + (e.balanced ? '<p class="k">更平衡的想法</p><p>'+esc(e.balanced)+'</p>' : '')
+          + '<p style="margin-top:10px">'+moved+'</p>'
+          + '<div style="text-align:right"><button class="del" data-k="thought" data-id="'+e.id+'">刪除</button></div></div>';
+      }).join("");
+  }
+
+  // ---------- WORRY ----------
+  var worryType = null;
+  $$("#wo-type button").forEach(function(b){
+    b.addEventListener("click", function(){
+      worryType = b.dataset.type;
+      $$("#wo-type button").forEach(function(x){ x.setAttribute("aria-pressed", x===b ? "true":"false"); });
+      $("#wo-solvable").classList.toggle("show", worryType==="solvable");
+      $("#wo-hypothetical").classList.toggle("show", worryType==="hypothetical");
+    });
+  });
+  $("#wo-save").addEventListener("click", async function(){
+    var worry = $("#wo-worry").value.trim();
+    if(!worry){ toast("先寫下你在擔憂的事"); $("#wo-worry").focus(); return; }
+    if(!worryType){ toast("選一下這是哪一種擔憂"); return; }
+    state.worry.unshift({
+      id:uid(), ts:Date.now(), worry:worry, type:worryType,
+      action:$("#wo-action").value.trim(), letgo:$("#wo-letgo").value.trim()
+    });
+    await save(KEYS.worry, state.worry);
+    $("#wo-worry").value=""; $("#wo-action").value=""; $("#wo-letgo").value="";
+    worryType=null;
+    $$("#wo-type button").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+    $("#wo-solvable").classList.remove("show"); $("#wo-hypothetical").classList.remove("show");
+    renderWorry(); toast("記下來了 ✓");
+  });
+
+  function renderWorry(){
+    var el = $("#worry-list");
+    if(!state.worry.length){ el.innerHTML = emptyBox("🍃","還沒有紀錄。分辨「能行動的」和「假設性的」擔憂,是鬆綁的開始。"); return; }
+    el.innerHTML = "<h2 style='font-family:\"Noto Serif TC\";font-size:16px;margin:0 0 12px'>過去的擔憂</h2>" +
+      state.worry.map(function(e){
+        var solv = e.type==="solvable";
+        var pill = solv ? '<span class="pill" style="margin-bottom:8px">能行動的問題</span>'
+                        : '<span class="pill clay" style="margin-bottom:8px">假設性擔憂</span>';
+        var body = solv
+          ? (e.action ? '<p class="k">我的下一步</p><p>'+esc(e.action)+'</p>' : '')
+          : (e.letgo ? '<p class="k">提醒自己</p><p>'+esc(e.letgo)+'</p>' : '');
+        return '<div class="entry" style="border-left-color:'+(solv?'var(--teal)':'var(--clay)')+'">'
+          + '<div class="top">'+pill+'<span class="date">'+fmtDate(e.ts)+'</span></div>'
+          + '<p>'+esc(e.worry)+'</p>'+ body
+          + '<div style="text-align:right"><button class="del" data-k="worry" data-id="'+e.id+'">刪除</button></div></div>';
+      }).join("");
+  }
+
+  // ---------- COPING ----------
+  $("#cp-save").addEventListener("click", async function(){
+    var t = $("#cp-text").value.trim();
+    if(!t){ toast("寫一句對自己有幫助的話"); $("#cp-text").focus(); return; }
+    state.coping.unshift({ id:uid(), text:t });
+    await save(KEYS.coping, state.coping);
+    $("#cp-text").value=""; renderCoping(); toast("已加入 ✓");
+  });
+
+  function renderCoping(){
+    var el = $("#coping-list");
+    if(!state.coping.length){ el.innerHTML = '<div class="card">'+emptyBox("🕊️","還沒有因應卡。累積幾張,焦慮時它們會替現在的你,提醒當時清醒的你。")+'</div>'; return; }
+    el.innerHTML = state.coping.map(function(e){
+      return '<div class="coping-card">'+esc(e.text)
+        +'<button class="del" data-k="coping" data-id="'+e.id+'">刪除</button></div>';
+    }).join("");
+  }
+
+  // ---------- delete (event delegation) ----------
+  document.addEventListener("click", async function(ev){
+    var b = ev.target.closest(".del"); if(!b) return;
+    var k = b.dataset.k, id = b.dataset.id;
+    state[k] = state[k].filter(function(x){ return x.id !== id; });
+    await save(KEYS[k], state[k]);
+    ({checkin:renderCheckin, thought:renderThought, worry:renderWorry, coping:renderCoping})[k]();
+    renderHome(); toast("已刪除");
+  });
+
+  // ---------- HOME ----------
+  function renderHome(){
+    $("#stat-count").textContent = state.checkin.length;
+    $("#stat-thoughts").textContent = state.thought.length;
+    var recent = state.checkin.slice(0,7);
+    if(recent.length){
+      var avg = recent.reduce(function(a,e){ return a+e.level; },0)/recent.length;
+      $("#stat-avg").textContent = (Math.round(avg*10)/10);
+    } else { $("#stat-avg").textContent = "—"; }
+    renderChart();
+    renderHomeRecent();
+  }
+
+  function renderChart(){
+    var wrap = $("#chart-wrap");
+    var data = state.checkin.slice(0,14).reverse(); // oldest -> newest
+    if(data.length < 2){
+      wrap.innerHTML = emptyBox("📈","累積兩筆以上的焦慮紀錄,這裡就會畫出你的趨勢線。");
+      return;
+    }
+    var W=560, H=150, padL=24, padR=12, padT=12, padB=8;
+    var n=data.length, maxY=10;
+    var x = function(i){ return padL + (W-padL-padR) * (n===1?0.5:i/(n-1)); };
+    var y = function(v){ return padT + (H-padT-padB) * (1 - v/maxY); };
+    var pts = data.map(function(e,i){ return [x(i), y(e.level)]; });
+    var line = pts.map(function(p,i){ return (i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1); }).join(" ");
+    var area = "M"+pts[0][0].toFixed(1)+" "+(H-padB)+" "
+             + pts.map(function(p){ return "L"+p[0].toFixed(1)+" "+p[1].toFixed(1); }).join(" ")
+             + " L"+pts[n-1][0].toFixed(1)+" "+(H-padB)+" Z";
+    var grid = [0,5,10].map(function(v){
+      return '<line x1="'+padL+'" x2="'+(W-padR)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--line)" stroke-width="1"/>'
+           + '<text x="'+(padL-6)+'" y="'+(y(v)+4)+'" text-anchor="end" font-size="10" fill="var(--ink-faint)">'+v+'</text>';
+    }).join("");
+    var dots = pts.map(function(p,i){
+      return '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(i===n-1?4.5:3)+'" fill="var(--teal-deep)"/>';
+    }).join("");
+    wrap.innerHTML =
+      '<svg class="trend" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="焦慮趨勢圖">'
+      + '<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">'
+      + '<stop offset="0%" stop-color="var(--teal)" stop-opacity="0.22"/>'
+      + '<stop offset="100%" stop-color="var(--teal)" stop-opacity="0"/></linearGradient></defs>'
+      + grid
+      + '<path d="'+area+'" fill="url(#g)"/>'
+      + '<path d="'+line+'" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'
+      + dots + '</svg>'
+      + '<div class="chart-legend"><span>較早</span><span>'+n+' 筆紀錄</span><span>最近</span></div>';
+  }
+
+  function renderHomeRecent(){
+    var el = $("#home-recent");
+    var last = state.checkin[0];
+    if(!last){
+      el.innerHTML = '<h2>從一次覺察開始</h2><p class="hint" style="margin-bottom:0">切換到「焦慮紀錄」,寫下此刻的感覺。哪怕只是一句,也是把焦慮攤在光下的第一步。</p>';
+      return;
+    }
+    el.innerHTML = '<h2>最近一次紀錄</h2>'
+      + '<div class="entry" style="margin-top:12px;margin-bottom:0"><div class="top">'
+      + '<span class="lvl">焦慮 '+last.level+'/10</span><span class="date">'+fmtDate(last.ts)+'</span></div>'
+      + '<p>'+esc(last.situation)+'</p></div>';
+  }
+
+  function emptyBox(icon, text){
+    return '<div class="empty"><span>'+icon+'</span>'+text+'</div>';
+  }
+
+  // ---------- init ----------
+  (async function init(){
+    state.checkin = await load(KEYS.checkin, []);
+    state.thought = await load(KEYS.thought, []);
+    state.worry   = await load(KEYS.worry, []);
+    state.coping  = await load(KEYS.coping, []);
+    renderHome(); renderCheckin(); renderThought(); renderWorry(); renderCoping();
+    if(!STORE_OK){
+      setTimeout(function(){ toast("此瀏覽器封鎖了本機儲存,紀錄暫時無法留存"); }, 800);
+    }
+  })();
+
+  // ---------- service worker (offline support) ----------
+  if("serviceWorker" in navigator){
+    window.addEventListener("load", function(){
+      navigator.serviceWorker.register("sw.js").catch(function(e){ console.warn("SW register failed", e); });
+    });
+  }
+
+})();
+</script>
+</body>
+</html>
